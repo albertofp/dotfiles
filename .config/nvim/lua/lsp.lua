@@ -148,6 +148,15 @@ vim.lsp.config('lua_ls', {
   },
 })
 
+vim.filetype.add({
+  pattern = {
+    [".*%.gotmpl%.ya?ml"] = "helm",
+    [".*/templates/.*%.ya?ml"] = "helm",
+    ["helmfile%.ya?ml"] = "helm",
+    ["helmfile%.gotmpl"] = "helm",
+  },
+})
+
 vim.lsp.enable {
   'ansiblels',
   'pylsp',
@@ -164,4 +173,5 @@ vim.lsp.enable {
   'yamlls',
   'lua_ls',
   'nil_ls',
+  'helm_ls',
 }
