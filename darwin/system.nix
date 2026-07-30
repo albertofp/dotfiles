@@ -101,8 +101,10 @@
       "vlc" # linux-only in nixpkgs
       "whatsapp" # not packaged for macOS
       "wizcli"
+      "freac"
+      "calibre"
       "ausweisapp"
-      "gcloud-cli"
+      "musicbrainz-picard"
     ];
   };
 
