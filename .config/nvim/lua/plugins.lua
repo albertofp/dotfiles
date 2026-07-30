@@ -86,7 +86,7 @@ vim.pack.add {
   -- Misc
   'https://github.com/chrishrb/gx.nvim',
   'https://github.com/michaelrommel/nvim-silicon',
-  'https://github.com/github/copilot.vim',
+  -- 'https://github.com/github/copilot.vim',
   'https://github.com/nickjvandyke/opencode.nvim',
 }
 
