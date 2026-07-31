@@ -37,3 +37,6 @@
 	sort = -committerdate
 [url "git@github.je-labs.com:"]
 	insteadOf = https://github.je-labs.com/
+[credential "https://github.je-labs.com"]
+	helper = 
+	helper = !/etc/profiles/per-user/alberto.pluecker/bin/gh auth git-credential
