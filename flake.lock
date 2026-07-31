@@ -59,16 +59,16 @@
     "brew-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1774235677,
-        "narHash": "sha256-0ryNYmzDAeRlrzPTAgmzGH/Cgc8iv/LBN6jWGUANvIk=",
+        "lastModified": 1784558651,
+        "narHash": "sha256-woXJ1ATKpSYRWCy46TQJjmm9XzAeZVEZw9xDfVG9NYI=",
         "owner": "Homebrew",
         "repo": "brew",
-        "rev": "894a3d23ac0c8aaf561b9874b528b9cb2e839201",
+        "rev": "b48c7994b5f0eed7bef532efa63cb4e4f763887a",
         "type": "github"
       },
       "original": {
         "owner": "Homebrew",
-        "ref": "5.1.1",
+        "ref": "6.0.12",
         "repo": "brew",
         "type": "github"
       }
@@ -154,102 +154,6 @@
       "original": {
         "owner": "nix-community",
         "repo": "home-manager",
-        "type": "github"
-      }
-    },
-    "homebrew-aerospace": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1773014271,
-        "narHash": "sha256-FTE1he09SKkm7e4W4wwuhoBSgM3zROlRYcjZiU7Yjsg=",
-        "owner": "nikitabobko",
-        "repo": "homebrew-aerospace",
-        "rev": "db2dcd4d2fd7087457b3cc0baf597880ac4e35a0",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nikitabobko",
-        "repo": "homebrew-aerospace",
-        "type": "github"
-      }
-    },
-    "homebrew-argoproj": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1756414928,
-        "narHash": "sha256-TzQt2B1RkVjDWf8lv+DYeigK5bIDC+Xz3kqVUQ5pNrc=",
-        "owner": "argoproj",
-        "repo": "homebrew-tap",
-        "rev": "fdc7edd03bb7d2719369be916f2682898b33ef83",
-        "type": "github"
-      },
-      "original": {
-        "owner": "argoproj",
-        "repo": "homebrew-tap",
-        "type": "github"
-      }
-    },
-    "homebrew-cask": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1776890506,
-        "narHash": "sha256-w81C+sV7YQqb7rPY9wxpDCkheP7wG3MP5pZlMICapLw=",
-        "owner": "homebrew",
-        "repo": "homebrew-cask",
-        "rev": "6643907624beabf137a98831deb9cf8baafabbf3",
-        "type": "github"
-      },
-      "original": {
-        "owner": "homebrew",
-        "repo": "homebrew-cask",
-        "type": "github"
-      }
-    },
-    "homebrew-core": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1776893283,
-        "narHash": "sha256-MyIsuZg2jkNwBC1E+ziuFTK+skdXLQUg0IlKAgJCvlw=",
-        "owner": "homebrew",
-        "repo": "homebrew-core",
-        "rev": "74628f0584d11116cf6a5e7464adabd07d509c30",
-        "type": "github"
-      },
-      "original": {
-        "owner": "homebrew",
-        "repo": "homebrew-core",
-        "type": "github"
-      }
-    },
-    "homebrew-hashicorp": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1777936412,
-        "narHash": "sha256-EhuSigcKLcIbwSMVqqwsJcJJHHJUr2Ald6GqUkM8XE8=",
-        "owner": "hashicorp",
-        "repo": "homebrew-tap",
-        "rev": "85a48ea68dca2bbdcb55ff841d60837d13a864f5",
-        "type": "github"
-      },
-      "original": {
-        "owner": "hashicorp",
-        "repo": "homebrew-tap",
-        "type": "github"
-      }
-    },
-    "homebrew-pack": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1777390995,
-        "narHash": "sha256-uIVE7NE5fiXqvMRK3f6fidjkj4m6rWNvRv+3sm6rUTI=",
-        "owner": "datadog-labs",
-        "repo": "homebrew-pack",
-        "rev": "2140e0dfaf74fcf6ade019cfce6d91ec9d9c1633",
-        "type": "github"
-      },
-      "original": {
-        "owner": "datadog-labs",
-        "repo": "homebrew-pack",
         "type": "github"
       }
     },
@@ -488,11 +392,11 @@
         "brew-src": "brew-src"
       },
       "locked": {
-        "lastModified": 1774720267,
-        "narHash": "sha256-YYftFe8jyfpQI649yfr0E+dqEXE2jznZNcYvy/lKV1U=",
+        "lastModified": 1784906761,
+        "narHash": "sha256-2v0H8+Ert+xbm0oliHblXTPPczuKiibBUBvRax59kxg=",
         "owner": "zhaofengli",
         "repo": "nix-homebrew",
-        "rev": "a7760a3a83f7609f742861afb5732210fdc437ed",
+        "rev": "60623ec512406261f553d24033c8a0c53fd0b7f2",
         "type": "github"
       },
       "original": {
@@ -521,12 +425,6 @@
       "inputs": {
         "agenix": "agenix",
         "home-manager": "home-manager_2",
-        "homebrew-aerospace": "homebrew-aerospace",
-        "homebrew-argoproj": "homebrew-argoproj",
-        "homebrew-cask": "homebrew-cask",
-        "homebrew-core": "homebrew-core",
-        "homebrew-hashicorp": "homebrew-hashicorp",
-        "homebrew-pack": "homebrew-pack",
         "hyprpaper": "hyprpaper",
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",

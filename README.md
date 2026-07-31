@@ -22,8 +22,6 @@ Key flake inputs beyond nixpkgs + home-manager:
 | `agenix` | Age-encrypted secrets decrypted at boot to `/run/agenix/` |
 | `nix-darwin` | macOS system configuration (system defaults, Homebrew, launchd) |
 | `nix-homebrew` | Declarative Homebrew installation manager for nix-darwin |
-| `homebrew-core` | Pinned Homebrew core tap (managed by nix-homebrew) |
-| `homebrew-cask` | Pinned Homebrew cask tap (managed by nix-homebrew) |
 | `homebrew-aerospace` | Pinned AeroSpace tap (managed by nix-homebrew) |
 | `zen-browser` | Zen browser (not yet in nixpkgs) |
 | `hyprpaper` | Wallpaper daemon (tracks upstream closely) |

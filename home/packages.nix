@@ -83,6 +83,9 @@ in
 
       # Fonts
       nerd-fonts.jetbrains-mono
+
+      # Misc
+      anki
     ]
     ++ pkgs.lib.optionals pkgs.stdenv.isLinux (
       [
@@ -107,7 +110,6 @@ in
     )
     ++ pkgs.lib.optionals pkgs.stdenv.isDarwin (
       [
-        # Container runtime (colima = VM daemon, docker = CLI client)
         docker
         podman
 
