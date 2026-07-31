@@ -31,30 +31,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
-    homebrew-core = {
-      url = "github:homebrew/homebrew-core";
-      flake = false;
-    };
-    homebrew-cask = {
-      url = "github:homebrew/homebrew-cask";
-      flake = false;
-    };
-    homebrew-aerospace = {
-      url = "github:nikitabobko/homebrew-aerospace";
-      flake = false;
-    };
-    homebrew-pack = {
-      url = "github:datadog-labs/homebrew-pack";
-      flake = false;
-    };
-    homebrew-hashicorp = {
-      url = "github:hashicorp/homebrew-tap";
-      flake = false;
-    };
-    homebrew-argoproj = {
-      url = "github:argoproj/homebrew-tap";
-      flake = false;
-    };
   };
 
   outputs =
@@ -67,12 +43,6 @@
       hyprpaper,
       rust-overlay,
       nix-homebrew,
-      homebrew-core,
-      homebrew-cask,
-      homebrew-aerospace,
-      homebrew-pack,
-      homebrew-hashicorp,
-      homebrew-argoproj,
       ...
     }:
     let
@@ -94,7 +64,7 @@
         else if user != "" && user != "root" then
           user
         else
-          "admin";
+          "albertopluecker";
       darwinHome = "/Users/${darwinUser}";
     in
     {
@@ -148,14 +118,6 @@
               enableRosetta = true;
               user = darwinUser;
               autoMigrate = true;
-              taps = {
-                "homebrew/homebrew-core" = homebrew-core;
-                "homebrew/homebrew-cask" = homebrew-cask;
-                "nikitabobko/homebrew-aerospace" = homebrew-aerospace;
-                "datadog-labs/pack" = homebrew-pack;
-                "hashicorp/tap" = homebrew-hashicorp;
-                "argoproj/tap" = homebrew-argoproj;
-              };
               mutableTaps = true;
             };
           }

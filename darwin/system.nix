@@ -77,28 +77,25 @@
     onActivation = {
       autoUpdate = true;
       upgrade = true;
-      cleanup = "zap"; # remove casks no longer listed here
     };
-    taps = builtins.attrNames config.nix-homebrew.taps;
     brews = [
       "datadog-labs/pack/pup"
       "hashicorp/tap/vault"
       "tgenv"
       "tfenv"
       "uv"
-      "kubectl-argo-rollouts"
+      "argoproj/tap/kubectl-argo-rollouts"
     ];
     casks = [
       "nikitabobko/tap/aerospace" # tiling WM — not in nixpkgs, custom tap
       "ghostty" # linux-only in nixpkgs
       "google-chrome" # browser — not well supported in nixpkgs on darwin
       "okta-verify" # Okta device trust — proprietary
-      "anki" # not available for aarch64-darwin in nixpkgs
       "jellyfin-media-player" # desktop client — nix build has SSL issues on macOS
       "raycast" # launcher — proprietary, not in nixpkgs
       "runelite" # not in nixpkgs for aarch64-darwin
       "soulseek" # file sharing — not packaged for macOS
-      "vlc" # linux-only in nixpkgs
+      # "vlc" # linux-only in nixpkgs
       "whatsapp" # not packaged for macOS
       "wizcli"
       "freac"
@@ -118,9 +115,14 @@
   # Default shell
   programs.zsh.enable = true;
 
-  environment.systemPackages = with pkgs; [
-    git
-    curl
-    vim
-  ];
+  environment = {
+    variables = {
+      HOMEBREW_GIT = "/usr/bin/git";
+    };
+    systemPackages = with pkgs; [
+      git
+      curl
+      vim
+    ];
+  };
 }
