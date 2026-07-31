@@ -85,6 +85,9 @@
       "tfenv"
       "uv"
       "argoproj/tap/kubectl-argo-rollouts"
+      "dotnet@8"
+      "podman-compose"
+      "poetry"
     ];
     casks = [
       "nikitabobko/tap/aerospace" # tiling WM — not in nixpkgs, custom tap
