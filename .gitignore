@@ -12,4 +12,6 @@ scripts/
 .config/tfenv/versions/
 .config/btop
 .config/github-copilot/
+.config/tmux/plugins
 .envrc
+.claude/
