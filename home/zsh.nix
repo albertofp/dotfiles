@@ -67,14 +67,6 @@
     // pkgs.lib.optionalAttrs pkgs.stdenv.isLinux {
       rebuild = "sudo nixos-rebuild switch --flake path:$HOME/dotfiles#alberto --impure";
       nixedit = "nvim ~/dotfiles/nixos/";
-    }
-    // pkgs.lib.optionalAttrs pkgs.stdenv.isDarwin {
-      rebuild = "sudo darwin-rebuild switch --flake path:$HOME/dotfiles#alberto-mac --impure";
-      nixedit = "nvim ~/dotfiles/";
-      reload = "source ~/.zshrc";
-      # Copy last git commit hash to clipboard
-      clc = "git log --oneline | head -n 1 | awk '{print $1}' | tr -d '\n' | cut -c -7 | pbcopy";
-      copy = "copy_file_to_clipboard";
     };
 
     initContent = ''
@@ -127,100 +119,6 @@
           takedir "$@"
         fi
       }
-    ''
-    + pkgs.lib.optionalString pkgs.stdenv.isDarwin ''
-      # Homebrew (Apple Silicon)
-      eval "$(/opt/homebrew/bin/brew shellenv)"
-
-      # macOS: copy file to clipboard
-      function copy_file_to_clipboard() {
-        [[ -n "$1" ]] && cat "$1" | pbcopy
-      }
-
-      # AWS SSO login helper
-      function aws-login() {
-        local profile="''${1}"
-        if [[ -z "$profile" ]]; then
-          profile="$(aws configure list-profiles | fzf --prompt='AWS profile: ')"
-          [[ -z "$profile" ]] && return 1
-        fi
-        aws sso login --profile "''${profile}" && \
-        aws eks update-kubeconfig --profile "''${profile}" --name "''${profile}" --alias "''${profile}"
-      }
-
-      # AWS SSO login + kubeconfig for all clusters
-      function aws-login-all() {
-        local -A LEGACY_CLUSTERS=(
-          [infra-eks-dev-1]="eks-cluster-dev"
-          [sre-eks-dev-1]="eks-cluster-dev"
-          [sre-eks-migration-1]="eks-cluster-dev"
-          [sre-eks-staging-1]="eks-cluster-staging-2"
-          [sre-eks-production-1]="eks-cluster-prod"
-          [sre-eks-gitlab-1]="eks-cluster-prod"
-          [sre-eks-intsvc-1]="eks-cluster-prod"
-          [p-ew1-dreks]="p-ew1-dreks"
-        )
-
-        local SONIC_PROFILES=(
-          euw1-pdv-sbx-2
-          euw1-pdv-qa-2
-          euw1-pdv-qa-3
-          euw1-pdv-stg-5
-          euw1-pdv-stg-6
-          euw1-pdv-prd-5
-          euw1-pdv-prd-6
-          usw2-pdv-qa-1
-          usw2-pdv-stg-1
-          usw2-pdv-prd-2
-          apse2-pdv-qa-2
-          apse2-pdv-stg-2
-          apse2-pdv-prd-3
-          euw1-plt-stg-2
-          euw1-plt-prd-2
-          usw2-plt-prd-2
-          apse2-plt-prd-1
-          euw1-pmt-stg-1
-          euw1-pmt-prd-1
-          apse2-pmt-stg-1
-          apse2-pmt-prd-1
-        )
-
-        echo "==> Logging in to AWS SSO (orga portal)..."
-        aws sso login --profile orga
-        if [[ $? -ne 0 ]]; then
-          echo "ERROR: SSO login failed. Aborting."
-          return 1
-        fi
-
-        local failed=()
-
-        echo ""
-        echo "==> Updating kubeconfig for legacy SRE-EKS clusters..."
-        for profile cluster_name in ''${(kv)LEGACY_CLUSTERS}; do
-          echo "    [legacy] profile=''${profile} cluster=''${cluster_name}"
-          aws eks update-kubeconfig --profile "''${profile}" --name "''${cluster_name}" --alias "''${cluster_name}" 2>&1
-          [[ $? -ne 0 ]] && failed+=("''${profile} (cluster: ''${cluster_name})")
-        done
-
-        echo ""
-        echo "==> Updating kubeconfig for Sonic Runtime (OneEKS) clusters..."
-        for profile in "''${SONIC_PROFILES[@]}"; do
-          echo "    [sonic] profile=''${profile}"
-          aws eks update-kubeconfig --profile "''${profile}" --name "''${profile}" --alias "''${profile}" 2>&1
-          [[ $? -ne 0 ]] && failed+=("''${profile}")
-        done
-
-        echo ""
-        if [[ ''${#failed[@]} -eq 0 ]]; then
-          echo "==> Done. All kubeconfigs updated successfully."
-        else
-          echo "==> Done with errors. The following profiles failed:"
-          for f in "''${failed[@]}"; do echo "    - ''${f}"; done
-        fi
-      }
-
-      # wizcli completion (requires wizcli in home.packages)
-      complete -o nospace -C wizcli wizcli
     '';
   };
 }
