@@ -54,7 +54,16 @@
       "wiz_query *": "allow",
       "aws sts get-caller-identity *": "allow",
       "aws ec2 describe*": "allow",
-      "aws elbv2 describe*": "allow"
+      "aws elbv2 describe*": "allow",
+      "git log": "allow",
+      "git show": "allow",
+      "cd *": "allow",
+      "cd * && git log*": "allow",
+      "cd * && git show*": "allow",
+      "cd * && git diff*": "allow",
+      "cd * && git status*": "allow",
+      "ls * 2>/dev/null*": "allow",
+      "ls * && *": "allow"
     }
   }
 }
