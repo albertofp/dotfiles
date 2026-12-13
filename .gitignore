@@ -15,3 +15,4 @@ scripts/
 .config/tmux/plugins
 .envrc
 .claude/
+flake.lock
