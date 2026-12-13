@@ -27,6 +27,14 @@ _:
   programs.ssh = {
     enable = true;
     addKeysToAgent = "yes";
+
+    matchBlocks = {
+    "github.com" = {
+      user = "git";
+      identityFile = "~/.ssh/id_home_github";
+      identitiesOnly = true;
+      };
+    };
   };
 
   # ── Dark theme ──────────────────────────────────────────────────────────────
