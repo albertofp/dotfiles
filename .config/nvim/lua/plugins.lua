@@ -81,7 +81,7 @@ vim.pack.add {
   'https://github.com/kevinhwang91/promise-async',
 
   -- Markdown / docs
-  'https://github.com/brianhuster/live-preview.nvim',
+  'https://github.com/MeanderingProgrammer/render-markdown.nvim',
 
   -- Misc
   'https://github.com/chrishrb/gx.nvim',
@@ -97,6 +97,10 @@ vim.pack.add {
 -- Colourscheme (set early so other plugins inherit the palette)
 require('rose-pine').setup {}
 vim.cmd 'colorscheme rose-pine'
+
+require('render-markdown').setup({
+  completions = { lsp = { enabled = true } },
+})
 
 -- Completion
 require('blink.cmp').setup {
