@@ -3,6 +3,8 @@ background-opacity = 0.80
 theme = Rose Pine
 
 font-size = 20.0
+font-family = JetBrainsMono Nerd Font
+font-family = Menlo
 
 title = ""
 window-decoration = false
