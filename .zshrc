@@ -8,6 +8,18 @@ setopt HIST_IGNORE_DUPS
 setopt HIST_IGNORE_SPACE
 setopt SHARE_HISTORY
 
+export DOTFILES_DIR="$HOME/dotfiles"
+export EDITOR="nvim"
+export FZF_DEFAULT_OPTS="
+  --color=fg:#908caa,bg:#191724,hl:#ebbcba
+  --color=fg+:#e0def4,bg+:#26233a,hl+:#ebbcba
+  --color=border:#403d52,header:#31748f,gutter:#191724
+  --color=spinner:#f6c177,info:#9ccfd8,separator:#403d52
+  --color=pointer:#c4a7e7,marker:#eb6f92,prompt:#908caa"
+export GOPATH="$HOME/go"
+export GOMODCACHE="$HOME/go/pkg/mod"
+export PATH="$HOME/bin:$HOME/.local/bin:$HOME/go/bin:$PATH"
+
 # Aliases — editors
 alias n="nvim"
 alias nvimconfig="nvim ~/.config/nvim/"
@@ -48,7 +60,7 @@ alias ls="eza -l --icons"
 alias la="eza -l --icons -a"
 
 # Aliases — tools
-alias k="kubectl"
+alias k="kubecolor"
 alias tf="terraform"
 alias tg="terragrunt"
 alias kill9042="lsof -ti :9042 | xargs kill -9"
@@ -66,6 +78,8 @@ fi
 
 # direnv
 command -v direnv &>/dev/null && eval "$(direnv hook zsh)"
+
+export HOMEBREW_NO_UPGRADE_AUTO_UPDATES_CASKS=1
 
 # Secrets (API keys, tokens — never committed, decrypted to ~/.local/secrets/)
 [[ -f "$HOME/.local/secrets/shell-secrets" ]] && source "$HOME/.local/secrets/shell-secrets"
@@ -215,3 +229,20 @@ source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zs
 # gcloud SDK — path added by installer, location varies per machine
 [[ -f "$HOME/google-cloud-sdk/path.zsh.inc" ]] && source "$HOME/google-cloud-sdk/path.zsh.inc"
 [[ -f "$HOME/google-cloud-sdk/completion.zsh.inc" ]] && source "$HOME/google-cloud-sdk/completion.zsh.inc"
+
+# jetdev
+export JD_HOME="${JD_HOME:-$HOME/.jetdev}"
+[[ -d "$JD_HOME/bin" ]] && export PATH="$JD_HOME/bin:$PATH"
+
+
+# jetdev completions
+if [[ -x "$JD_HOME/bin/jetdev" || -x "$JD_HOME/bin/jd" ]]; then
+	(( $+functions[compdef] )) || { autoload -Uz compinit && compinit }
+	[[ -f "$JD_HOME/completions/jetdev.zsh" ]] && source "$JD_HOME/completions/jetdev.zsh"
+	[[ -f "$JD_HOME/completions/jd.zsh" ]] && source "$JD_HOME/completions/jd.zsh"
+fi
+# >>> jetdev lumen >>>
+export PLANNER_KEY="sk-bYzuIu0ab5A0dYuX8kjS6Q"
+export EXECUTOR_KEY="sk-FuxHLRQxyfuzIOPOVKSiUg"
+export PLAYGROUND_KEY="sk-lL5143PHGQ7Jv9c1QYHIPg"
+# <<< jetdev lumen <<<
