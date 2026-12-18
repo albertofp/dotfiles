@@ -99,6 +99,5 @@
         playerctl
       ]
       ++ (if zen-browser-pkg != null then [ zen-browser-pkg ] else [ ])
-    )
-    ;
+    );
 }
