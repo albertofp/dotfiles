@@ -16,3 +16,4 @@ scripts/
 .envrc
 .claude/
 flake.lock
+.zshenv
